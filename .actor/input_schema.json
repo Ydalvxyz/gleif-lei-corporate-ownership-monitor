@@ -7,21 +7,16 @@
       "title": "GLEIF Feed Modes",
       "type": "array",
       "description": "Which official GLEIF API v1 monitoring feeds to query.",
-      "items": {
-        "type": "string"
-      },
       "default": [
         "gleif-issued-recent",
         "gleif-lapsed-alerts"
-      ]
+      ],
+      "editor": "stringList"
     },
     "countries": {
       "title": "ISO-2 Country Codes",
       "type": "array",
       "description": "Filter legal entities by ISO 3166-1 alpha-2 legal address country codes (e.g., DE, FR, GB, CH, NL). Leave empty for global.",
-      "items": {
-        "type": "string"
-      },
       "default": [
         "DE",
         "FR",
@@ -35,9 +30,6 @@
       "title": "Specific LEI Codes (Optional)",
       "type": "array",
       "description": "Watch specific 20-character LEI codes (overrides country filter when provided).",
-      "items": {
-        "type": "string"
-      },
       "default": [],
       "editor": "stringList"
     },
@@ -51,7 +43,8 @@
       "title": "Resolve Direct & Ultimate Parent Ownership",
       "type": "boolean",
       "description": "Fetch direct and ultimate parent LEI + legal name from GLEIF Level 2 relationship endpoints when available.",
-      "default": true
+      "default": true,
+      "editor": "checkbox"
     },
     "maxItems": {
       "title": "Max Total Records",
@@ -59,7 +52,8 @@
       "description": "Maximum total LEI records to emit across all selected feed modes.",
       "default": 60,
       "minimum": 1,
-      "maximum": 1000
+      "maximum": 1000,
+      "editor": "number"
     },
     "maxItemsPerSource": {
       "title": "Max Records Per Feed Mode",
@@ -67,15 +61,13 @@
       "description": "Maximum records to emit per feed mode.",
       "default": 30,
       "minimum": 1,
-      "maximum": 200
+      "maximum": 200,
+      "editor": "number"
     },
     "keywords": {
       "title": "Keywords Filter (Optional)",
       "type": "array",
       "description": "Keep only records matching at least one keyword in legal name, city, registry ID, or parent name.",
-      "items": {
-        "type": "string"
-      },
       "default": [],
       "editor": "stringList"
     },
