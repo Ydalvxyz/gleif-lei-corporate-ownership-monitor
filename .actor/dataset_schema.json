@@ -1,0 +1,225 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": true,
+    "required": [
+      "recordId",
+      "source",
+      "lei",
+      "legalName",
+      "registrationStatus",
+      "entityStatus",
+      "country",
+      "url",
+      "scrapedAt"
+    ],
+    "properties": {
+      "recordId": {
+        "type": "string"
+      },
+      "source": {
+        "type": "string",
+        "enum": [
+          "gleif-issued-recent",
+          "gleif-lapsed-alerts"
+        ]
+      },
+      "lei": {
+        "type": "string"
+      },
+      "legalName": {
+        "type": "string"
+      },
+      "registrationStatus": {
+        "type": "string"
+      },
+      "entityStatus": {
+        "type": "string"
+      },
+      "country": {
+        "type": "string"
+      },
+      "jurisdiction": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "city": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "postalCode": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "addressLine": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "entityCategory": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "legalFormCode": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "registrationAuthorityId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "commercialRegisterNumber": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "bicCodes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "initialRegistrationDate": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "lastUpdateDate": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "nextRenewalDate": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "managingLou": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "corroborationLevel": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "hasDirectParent": {
+        "type": "boolean"
+      },
+      "directParentLei": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "directParentName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "hasUltimateParent": {
+        "type": "boolean"
+      },
+      "ultimateParentLei": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "ultimateParentName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "url": {
+        "type": "string"
+      },
+      "scrapedAt": {
+        "type": "string"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "LEI Compliance Feed",
+      "transformation": {
+        "fields": [
+          "lei",
+          "legalName",
+          "country",
+          "registrationStatus",
+          "nextRenewalDate",
+          "commercialRegisterNumber",
+          "directParentName",
+          "ultimateParentName",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "lei": {
+            "label": "LEI",
+            "format": "text"
+          },
+          "legalName": {
+            "label": "Legal Entity",
+            "format": "text"
+          },
+          "country": {
+            "label": "Country",
+            "format": "text"
+          },
+          "registrationStatus": {
+            "label": "LEI Status",
+            "format": "text"
+          },
+          "nextRenewalDate": {
+            "label": "Next Renewal",
+            "format": "date"
+          },
+          "commercialRegisterNumber": {
+            "label": "Register ID",
+            "format": "text"
+          },
+          "directParentName": {
+            "label": "Direct Parent",
+            "format": "text"
+          },
+          "ultimateParentName": {
+            "label": "Ultimate Parent",
+            "format": "text"
+          },
+          "url": {
+            "label": "GLEIF Record",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

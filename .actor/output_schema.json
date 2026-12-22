@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "GLEIF LEI & Corporate Ownership Compliance Monitor Output",
+  "description": "Normalized GLEIF Level 1 & Level 2 LEI records with corporate ownership and renewal compliance metadata.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "GLEIF LEI Compliance Dataset",
+      "description": "Dataset containing normalized GLEIF LEI entity, renewal, and parent ownership records.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "JSON summary of per-source fetch counts, parent resolutions, emitted records, and errors.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "gleif-lei-corporate-ownership-monitor",
+  "title": "GLEIF LEI & Corporate Ownership Compliance Monitor",
+  "description": "Global Legal Entity Identifier (LEI) monitoring from the official GLEIF API v1: track newly issued and lapsed LEI registrations, renewal expiry dates, commercial register IDs, BIC codes, and direct/ultimate parent corporate ownership hierarchies for KYB, AML, and MiFID II/EMIR compliance.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "ts-start",
+    "generatedBy": "Grok Bot"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json",
+    "keyValueStore": "./key_value_store_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}
