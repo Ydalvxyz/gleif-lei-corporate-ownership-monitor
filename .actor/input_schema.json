@@ -8,11 +8,7 @@
       "type": "array",
       "description": "Which official GLEIF API v1 monitoring feeds to query.",
       "items": {
-        "type": "string",
-        "enum": [
-          "gleif-issued-recent",
-          "gleif-lapsed-alerts"
-        ]
+        "type": "string"
       },
       "default": [
         "gleif-issued-recent",
